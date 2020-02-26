@@ -17,8 +17,34 @@ Dropship needs to be able to access the other VMs it configures on the same netw
 
 # General Design
 
+## Provider
+
+The Provider is the class that interacts with a hypervisor system, such as Proxmox. Keeping interactions generic allows for other hypervisors (Such as VMware) to be added the future much more easily.
+
 ## Modules
 
 Modules consist of a Python class, Ansible task files, and templates.
 
 > All Ansible files are expected to be a list of importable tasks using `include_tasks`
+
+## Images
+
+Each module references an **Image** in their `__IMAGE__` field. Images in Dropship are generic references to a template, which are mapped to real VMs in the `config.json` file `vm_map` key. 
+```
+    "vm_map": {
+        "linux.vyos": 129
+        ...
+```
+Dropship will tell the provider to clone the real VM when a module utilizes it. 
+
+This template should be accessible Ansible through the provided credentials in `config.json` file `credentials` key. 
+```
+    "credentials": {
+        "networking.vyos": "<USERNAME>:<PASSWORD>",
+        ...
+```
+
+Inherently, a Dropship image holds no limitations on the template and there are no pre-built images for a given Image, unless provided by somebody else. This means you that if you provide a module to somebody else, you should indicate how they should build their template for the module. Dropship does not do that part for you. If you have a very unique template, make a unique Image name. 
+
+Guidelines for generic templates may be provided in the future.
+
