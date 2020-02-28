@@ -7,6 +7,7 @@ Dropship needs to be able to access the other VMs it configures on the same netw
 ## Commander Requirements
 
 * Needs to have `ip_forward` enabled.
+* Needs to have IP masquerading (NAT) setup for external access. The commander VM acts as a internet-connected router during portions of the build-out.
 * Needs to have `sudo` installed with the following rules (replace `<DROPSHIP_USER>` with the user that will run Dropship):
 ```
 <DROPSHIP_USER> ALL=(ALL) NOPASSWD: /usr/sbin/dnsmasq
